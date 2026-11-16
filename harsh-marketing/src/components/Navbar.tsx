@@ -3,11 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 
-interface NavbarProps {
-  onOpenStudio?: () => void;
-}
-
-export default function Navbar({ onOpenStudio }: NavbarProps) {
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -67,39 +63,33 @@ export default function Navbar({ onOpenStudio }: NavbarProps) {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-6">
             <Link
-              href="/#hero"
+              href="/"
               className="text-sm font-medium text-[#FAF8F5]/80 hover:text-[#D4AF37] transition-colors"
             >
               Home
             </Link>
             <Link
-              href="/#collections"
+              href="/visualization"
               className="text-sm font-medium text-[#FAF8F5]/80 hover:text-[#D4AF37] transition-colors"
             >
-              Explore Tiles
+              Visualization
             </Link>
             <Link
-              href="/#modes"
+              href="/tiles"
               className="text-sm font-medium text-[#FAF8F5]/80 hover:text-[#D4AF37] transition-colors"
             >
-              AI Modes
+              Tile Catalogue
             </Link>
             <Link
-              href="/#how-it-works"
+              href="/my-designs"
               className="text-sm font-medium text-[#FAF8F5]/80 hover:text-[#D4AF37] transition-colors"
             >
-              How It Works
+              My Designs
             </Link>
             <Link
-              href="/#about"
-              className="text-sm font-medium text-[#FAF8F5]/80 hover:text-[#D4AF37] transition-colors"
-            >
-              About
-            </Link>
-            <Link
-              href="/#contact"
+              href="/contact"
               className="text-sm font-medium text-[#FAF8F5]/80 hover:text-[#D4AF37] transition-colors"
             >
               Contact
@@ -116,23 +106,12 @@ export default function Navbar({ onOpenStudio }: NavbarProps) {
               360° Vision
             </Link>
 
-            <button
-              onClick={() => {
-                if (onOpenStudio) {
-                  onOpenStudio();
-                } else {
-                  const el = document.getElementById("visualizer-studio");
-                  if (el) {
-                    el.scrollIntoView({ behavior: "smooth" });
-                  } else {
-                    window.location.href = "/visualize";
-                  }
-                }
-              }}
+            <Link
+              href="/visualization"
               className="relative inline-flex items-center justify-center px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-semibold text-[#141414] bg-gradient-to-r from-[#EAD9BE] via-[#D4AF37] to-[#C5A880] hover:brightness-110 transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.35)] hover:shadow-[0_0_25px_rgba(212,175,55,0.6)] cursor-pointer"
             >
-              Get Started
-            </button>
+              Start Visualizing
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -140,7 +119,7 @@ export default function Navbar({ onOpenStudio }: NavbarProps) {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle Navigation Menu"
-              className="p-2 rounded-lg bg-[#242424] text-[#FAF8F5] border border-[#D4AF37]/30 hover:border-[#D4AF37] transition-colors"
+              className="p-2 rounded-lg bg-[#242424] text-[#FAF8F5] border border-[#D4AF37]/30 hover:border-[#D4AF37] transition-colors cursor-pointer"
             >
               {mobileMenuOpen ? (
                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -161,50 +140,50 @@ export default function Navbar({ onOpenStudio }: NavbarProps) {
         <div className="md:hidden bg-[#141414]/98 border-b border-[#D4AF37]/20 px-6 py-6 space-y-4 backdrop-blur-xl">
           <div className="flex flex-col space-y-3">
             <Link
-              href="/#hero"
+              href="/"
               onClick={() => setMobileMenuOpen(false)}
               className="text-base font-medium text-[#FAF8F5] hover:text-[#D4AF37]"
             >
               Home
             </Link>
             <Link
-              href="/#collections"
+              href="/visualization"
               onClick={() => setMobileMenuOpen(false)}
-              className="text-base font-medium text-[#FAF8F5] hover:text-[#D4AF37]"
+              className="text-base font-medium text-[#D4AF37] flex items-center justify-between"
             >
-              Explore Tiles
+              <span>Visualization</span>
+              <span className="text-[10px] bg-[#D4AF37]/20 text-[#EAD9BE] px-2 py-0.5 rounded border border-[#D4AF37]/40 uppercase">Modes</span>
             </Link>
             <Link
-              href="/#modes"
+              href="/visualize"
               onClick={() => setMobileMenuOpen(false)}
-              className="text-base font-medium text-[#FAF8F5] hover:text-[#D4AF37]"
+              className="text-sm font-medium text-[#FAF8F5]/80 hover:text-[#D4AF37] pl-3 border-l border-[#D4AF37]/40"
             >
-              Visualization Modes
-            </Link>
-            <Link
-              href="/#how-it-works"
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-base font-medium text-[#FAF8F5] hover:text-[#D4AF37]"
-            >
-              How It Works
+              ↳ Normal AI Studio (2D)
             </Link>
             <Link
               href="/visualize-360"
               onClick={() => setMobileMenuOpen(false)}
-              className="text-base font-medium text-[#D4AF37] flex items-center justify-between"
+              className="text-sm font-medium text-[#FAF8F5]/80 hover:text-[#D4AF37] pl-3 border-l border-[#D4AF37]/40"
             >
-              <span>360° Home Visualization</span>
-              <span className="text-[10px] bg-[#D4AF37]/20 text-[#EAD9BE] px-2 py-0.5 rounded border border-[#D4AF37]/40 uppercase">R&D</span>
+              ↳ 360° Studio (3D Workflow)
             </Link>
             <Link
-              href="/#about"
+              href="/tiles"
               onClick={() => setMobileMenuOpen(false)}
               className="text-base font-medium text-[#FAF8F5] hover:text-[#D4AF37]"
             >
-              About Harsh Marketing
+              Tile Catalogue
             </Link>
             <Link
-              href="/#contact"
+              href="/my-designs"
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-base font-medium text-[#FAF8F5] hover:text-[#D4AF37]"
+            >
+              My Designs
+            </Link>
+            <Link
+              href="/contact"
               onClick={() => setMobileMenuOpen(false)}
               className="text-base font-medium text-[#FAF8F5] hover:text-[#D4AF37]"
             >
@@ -213,20 +192,13 @@ export default function Navbar({ onOpenStudio }: NavbarProps) {
           </div>
 
           <div className="pt-4 border-t border-white/10 flex flex-col gap-3">
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                const el = document.getElementById("visualizer-studio");
-                if (el) {
-                  el.scrollIntoView({ behavior: "smooth" });
-                } else {
-                  window.location.href = "/visualize";
-                }
-              }}
+            <Link
+              href="/visualization"
+              onClick={() => setMobileMenuOpen(false)}
               className="w-full py-3 rounded-full text-center text-xs uppercase tracking-widest font-semibold text-[#141414] bg-gradient-to-r from-[#EAD9BE] via-[#D4AF37] to-[#C5A880]"
             >
               Start Visualizing
-            </button>
+            </Link>
             <p className="text-center text-[11px] text-[#C5A880] uppercase tracking-wider">
               Powered by Harsh Marketing
             </p>

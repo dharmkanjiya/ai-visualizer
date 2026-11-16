@@ -1,0 +1,14 @@
+{
+  "name": "ai-visualizer",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "harsh-marketing"
+  ],
+  "scripts": {
+    "dev": "npm run dev --prefix harsh-marketing",
+    "build": "npm run build --prefix harsh-marketing",
+    "start": "npm run start --prefix harsh-marketing",
+    "lint": "npm run lint --prefix harsh-marketing"
+  }
+}

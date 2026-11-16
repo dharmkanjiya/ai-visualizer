@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { TILE_COLLECTIONS, TileItem } from "../data/tiles";
 
 interface TileCollectionsProps {
@@ -146,15 +147,15 @@ export default function TileCollections({ onSelectTileForStudio }: TileCollectio
                 </div>
 
                 {/* Action CTA */}
-                <button
-                  onClick={() => handleTileClick(tile.id)}
+                <Link
+                  href="/visualize"
                   className="w-full mt-4 py-2.5 px-4 rounded-xl text-xs font-bold uppercase tracking-wider text-[#141414] bg-[#EDE8DE] hover:bg-[#D4AF37] hover:text-[#141414] border border-[#D4AF37]/30 hover:border-[#D4AF37] transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Visualize in Room Studio</span>
                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                   </svg>
-                </button>
+                </Link>
               </div>
             </div>
           ))}

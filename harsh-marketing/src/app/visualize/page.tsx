@@ -154,17 +154,24 @@ export default function VisualizePage() {
                 Home
               </Link>
               <span>/</span>
+              <Link href="/visualization" className="hover:text-[#D4AF37] transition-colors">
+                Visualization Modes
+              </Link>
+              <span>/</span>
               <span className="text-[#D4AF37] font-medium">Normal AI Studio</span>
             </div>
 
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span className="text-xs uppercase tracking-wider font-semibold text-[#EAD9BE]">
-                2D Studio Ready
-              </span>
-              <span className="text-white/20">•</span>
-              <span className="text-[11px] text-[#C5A880]">
-                Powered by Harsh Marketing
+            <div className="flex items-center gap-4">
+              <Link
+                href="/visualization"
+                className="text-xs font-semibold text-[#EAD9BE] hover:text-[#D4AF37] flex items-center gap-1.5 transition-colors"
+              >
+                <span>← Back to Selection</span>
+              </Link>
+              <span className="text-white/20 hidden sm:inline">•</span>
+              <span className="hidden sm:inline-flex items-center gap-1.5 text-xs text-[#C5A880]">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                2D Studio Active
               </span>
             </div>
           </div>
@@ -864,6 +871,25 @@ export default function VisualizePage() {
               </div>
             </div>
           )}
+          {/* Navigation Return Links */}
+          <div className="pt-12 pb-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <Link
+              href="/visualization"
+              className="text-xs font-semibold text-[#EAD9BE] hover:text-[#D4AF37] flex items-center gap-2 transition-colors"
+            >
+              <span>← Back to Visualization Selection</span>
+            </Link>
+
+            <div className="flex items-center gap-6 text-xs text-[#FAF8F5]/60">
+              <Link href="/" className="hover:text-[#D4AF37] transition-colors">
+                Home Page
+              </Link>
+              <span>•</span>
+              <Link href="/visualize-360" className="hover:text-[#D4AF37] transition-colors">
+                Explore 360° Home Studio →
+              </Link>
+            </div>
+          </div>
         </div>
       </main>
 

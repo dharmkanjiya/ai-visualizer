@@ -10,41 +10,45 @@ export default function Visualize360Page() {
   const [waitlistEmail, setWaitlistEmail] = useState("");
   const [waitlistSubmitted, setWaitlistSubmitted] = useState(false);
 
-  // Staged photos for the 6-angle capture checklist
-  const [angles, setAngles] = useState([
-    { id: "front", label: "01. Front Wall (North)", status: "Uploaded", file: "living_north_view.jpg", tip: "Face the primary wall straight on" },
-    { id: "right", label: "02. Right Wall (East)", status: "Uploaded", file: "living_east_window.jpg", tip: "Rotate 90° clockwise, capture side daylight" },
-    { id: "back", label: "03. Back Wall (South)", status: "Uploaded", file: "living_south_entrance.jpg", tip: "Face opposite entryway or seating" },
-    { id: "left", label: "04. Left Wall (West)", status: "Uploaded", file: "living_west_bookshelf.jpg", tip: "Complete 360 loop facing last side wall" },
-    { id: "floor", label: "05. Floor Angle (45°)", status: "Uploaded", file: "floor_perspective_45.jpg", tip: "Tilt camera 45° down toward room center" },
-    { id: "ceiling", label: "06. Ceiling Elevation", status: "Uploaded", file: "ceiling_cove_light.jpg", tip: "Tilt up 45° to register ambient light sources" },
-  ]);
+  // 6-angle capture protocol definition
+  const captureAngles = [
+    { id: "north", label: "01. North Primary Wall", status: "Ready", file: "north_grand_wall.jpg", tip: "Stand at room center, capture eye-level horizontal frame" },
+    { id: "east", label: "02. East Wall / Window", status: "Ready", file: "east_terrace_view.jpg", tip: "Ensure natural light sources or windows are centered" },
+    { id: "south", label: "03. South Entrance Plane", status: "Ready", file: "south_foyer_arch.jpg", tip: "Capture doorways and room threshold boundary" },
+    { id: "west", label: "04. West Hearth / Partition", status: "Ready", file: "west_alcove_detail.jpg", tip: "Include built-in millwork and architectural fixtures" },
+    { id: "floor", label: "05. Floor Plane Overview", status: "Ready", file: "floor_boundary_map.jpg", tip: "Tilt down 45° to register full baseboard borders" },
+    { id: "ceiling", label: "06. Ceiling Elevation", status: "Ready", file: "ceiling_cove_light.jpg", tip: "Tilt up 45° to register ambient light sources" },
+  ];
 
-  // Sample 360 room perspectives for conceptual walkthrough
+  // Architectural perspective angles for the 3D wireframe simulator
   const perspectiveFrames = [
     {
       angle: "0° Facing North Grand Wall",
-      tile: "Calacatta Gold Supreme Marble",
-      image: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85",
-      details: "Main salon vista featuring bookmatched marble floor planes and floor-to-ceiling drapery.",
+      axis: "Primary Y-Axis [0, 1, 0]",
+      surface: "Calacatta Gold Italian Porcelain",
+      details: "Main salon perspective showing vanishing point vector convergence, floor plane grid, and continuous baseboard mapping.",
+      gridRotation: "rotateX(55deg) rotateZ(0deg)",
     },
     {
       angle: "90° Facing East Garden Terrace",
-      tile: "Calacatta Gold Supreme Marble",
-      image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
-      details: "Morning sun reflections mapping glossy sheen and specular reflections across tile seams.",
+      axis: "Lateral X-Axis [1, 0, 0]",
+      surface: "Calacatta Gold Italian Porcelain",
+      details: "Lateral plane orientation registering ambient daylight falloff, specular reflections, and edge grout alignment.",
+      gridRotation: "rotateX(55deg) rotateZ(90deg)",
     },
     {
       angle: "180° Facing South Dining Pavilion",
-      tile: "Calacatta Gold Supreme Marble",
-      image: "https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=1200&q=85",
-      details: "Transition corridor with architectural shadow falloffs and true millimeter grout lines.",
+      axis: "Negative Y-Axis [0, -1, 0]",
+      surface: "Calacatta Gold Italian Porcelain",
+      details: "Transition corridor boundary showing perimeter room bounds and architectural depth calculations.",
+      gridRotation: "rotateX(55deg) rotateZ(180deg)",
     },
     {
       angle: "270° Facing West Hearth & Library",
-      tile: "Calacatta Gold Supreme Marble",
-      image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
-      details: "Warm ambient wall illumination interacting with polished vitreous surface reflectivity.",
+      axis: "Negative X-Axis [-1, 0, 0]",
+      surface: "Calacatta Gold Italian Porcelain",
+      details: "Warm ambient wall illumination vector interacting with high-gloss vitreous surface reflectivity.",
+      gridRotation: "rotateX(55deg) rotateZ(270deg)",
     },
   ];
 
@@ -55,76 +59,89 @@ export default function Visualize360Page() {
   };
 
   return (
-    <div className="min-h-screen bg-[#141414] text-[#FAF8F5] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#141414] text-[#FAF8F5] flex flex-col font-sans selection:bg-[#D4AF37]/25 selection:text-[#141414]">
       <Navbar />
 
-      <main className="flex-1 pt-28 pb-20">
+      <main className="flex-1 pt-24 pb-20">
         {/* Top Breadcrumb & Status */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-4 py-4 border-b border-white/10">
+        <div className="border-b border-white/10 bg-[#171717]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-2 text-xs text-[#FAF8F5]/60">
               <Link href="/" className="hover:text-[#D4AF37] transition-colors">
                 Home
               </Link>
               <span>/</span>
-              <span className="text-[#D4AF37]">360° Home Visualization (R&D)</span>
+              <Link href="/visualization" className="hover:text-[#D4AF37] transition-colors">
+                Visualization Modes
+              </Link>
+              <span>/</span>
+              <span className="text-[#D4AF37] font-medium">360° Studio (R&D)</span>
             </div>
 
             <Link
-              href="/#visualizer-studio"
+              href="/visualization"
               className="text-xs font-semibold text-[#EAD9BE] hover:text-[#D4AF37] flex items-center gap-1.5 transition-colors"
             >
-              <span>← Switch to Working Normal AI Studio</span>
+              <span>← Back to Visualization Selection</span>
             </Link>
           </div>
         </div>
 
-        {/* Hero Technology Banner */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          {/* Transparent Technology Transparency Notice */}
-          <div className="mb-10 rounded-2xl bg-[#D4AF37]/10 border-2 border-[#D4AF37]/50 p-6 sm:p-8 backdrop-blur-md shadow-[0_0_30px_rgba(212,175,55,0.15)]">
-            <div className="flex flex-col sm:flex-row items-start gap-4">
-              <div className="w-10 h-10 rounded-xl bg-[#D4AF37] text-[#141414] flex items-center justify-center shrink-0 font-bold text-lg">
-                ℹ
+        {/* Transparent R&D Disclaimer Banner */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+          <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#D4AF37]/15 via-white/[0.03] to-[#D4AF37]/10 border border-[#D4AF37]/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/20 border border-[#D4AF37]/40 flex items-center justify-center shrink-0">
+                <span className="text-[#D4AF37] text-lg font-bold">🔬</span>
               </div>
-              <div className="space-y-2">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <h3 className="text-base sm:text-lg font-serif font-bold text-[#EAD9BE]">
-                    Technology Transparency & Development Notice
-                  </h3>
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] uppercase tracking-wider font-bold bg-[#D4AF37] text-[#141414]">
-                    Active R&D Phase
+              <div>
+                <div className="flex items-center gap-2">
+                  <h4 className="text-sm font-bold text-[#FAF8F5]">
+                    Active Research & Development Technology
+                  </h4>
+                  <span className="text-[10px] uppercase font-mono px-2 py-0.5 rounded bg-[#D4AF37]/20 text-[#EAD9BE] border border-[#D4AF37]/40">
+                    Preview Protocol
                   </span>
                 </div>
-                <p className="text-xs sm:text-sm text-[#FAF8F5]/85 leading-relaxed">
-                  <strong>Please Note:</strong> Full 3D room reconstruction and live 360° spatial exploration is an advanced technology currently under active research and development by the <strong>TileNova</strong> and <strong>Harsh Marketing</strong> engineering team.
-                </p>
-                <p className="text-xs text-[#FAF8F5]/70 leading-relaxed">
-                  We do <em>not</em> claim or pretend that 3D reconstruction is already functional for live customer uploads today. Instead, this page outlines the upcoming multi-angle capture protocol, the neural radiance reconstruction pipeline, and allows early adopters to join our private beta. For instant single-photo visualizations, please use our fully operational{" "}
-                  <Link href="/#visualizer-studio" className="text-[#D4AF37] underline underline-offset-2 font-semibold">
-                    Normal AI Studio
+                <p className="text-xs text-[#FAF8F5]/75 mt-0.5 leading-relaxed">
+                  360° Volumetric Room Reconstruction is currently in engineering research.
+                  For immediate production visualization, please use our operational{" "}
+                  <Link href="/visualize" className="text-[#D4AF37] underline font-semibold">
+                    Normal AI Studio (2D)
                   </Link>.
                 </p>
               </div>
             </div>
-          </div>
 
-          {/* Heading */}
+            <Link
+              href="/visualize"
+              className="px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-[#141414] bg-gradient-to-r from-[#EAD9BE] via-[#D4AF37] to-[#C5A880] hover:brightness-110 shrink-0 transition-all cursor-pointer shadow-md"
+            >
+              Use 2D AI Studio Now
+            </Link>
+          </div>
+        </section>
+
+        {/* Section Header */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8">
           <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-[#D4AF37]/30 text-xs text-[#D4AF37] uppercase tracking-widest font-semibold">
-              Next-Gen Spatial Computing
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-[#D4AF37]/35 text-xs text-[#D4AF37] font-mono uppercase tracking-wider">
+              <span className="w-2 h-2 rounded-full bg-[#D4AF37] animate-pulse" />
+              <span>Spatial Computing Roadmap</span>
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-[#FAF8F5] tracking-tight leading-tight">
-              360° Room Reconstruction & Neural Radiance.
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#FAF8F5] tracking-tight leading-tight">
+              360° Spatial Reconstruction Engine
             </h1>
-            <p className="text-base sm:text-lg text-[#FAF8F5]/75 font-light leading-relaxed">
-              Why settle for a single viewpoint? By uploading multiple room photos captured from varying vantage points, TileNova’s future spatial engine synthesizes true volumetric depth, reflections, and seamless 360° walkarounds.
+            <p className="text-sm sm:text-base text-[#FAF8F5]/75 font-light leading-relaxed">
+              Why settle for a single viewpoint? By uploading multiple room photos captured from varying angles,
+              TileNova&apos;s planned volumetric spatial pipeline synthesizes true depth, ambient illumination,
+              and seamless 360° panoramic exploration.
             </p>
           </div>
         </section>
 
-        {/* Conceptual 360° Walkthrough Simulator Mockup */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Conceptual 360° Walkthrough Simulator (Pure CSS & SVG Geometric Architecture) */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="rounded-3xl bg-[#1B1B1B] border border-[#D4AF37]/40 p-6 sm:p-8 shadow-2xl space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
               <div>
@@ -132,7 +149,7 @@ export default function Visualize360Page() {
                   Conceptual Interactive Prototype
                 </span>
                 <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#FAF8F5]">
-                  Multi-Perspective Room Exploration
+                  Multi-Perspective Volumetric Simulator
                 </h3>
               </div>
 
@@ -142,10 +159,10 @@ export default function Visualize360Page() {
                   <button
                     key={index}
                     onClick={() => setActiveAngleIndex(index)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer shrink-0 ${
+                    className={`px-3.5 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer shrink-0 ${
                       activeAngleIndex === index
-                        ? "bg-[#D4AF37] text-[#141414] shadow-md shadow-[#D4AF37]/20"
-                        : "bg-white/5 text-[#FAF8F5]/70 hover:bg-white/10 hover:text-white"
+                        ? "bg-[#D4AF37] text-[#141414] shadow-md shadow-[#D4AF37]/20 font-bold"
+                        : "bg-white/5 text-[#FAF8F5]/70 hover:bg-white/10 hover:text-white border border-white/10"
                     }`}
                   >
                     Angle {index * 90}°
@@ -154,43 +171,86 @@ export default function Visualize360Page() {
               </div>
             </div>
 
-            {/* Simulated 360 Viewport */}
-            <div className="relative rounded-2xl overflow-hidden h-[420px] sm:h-[520px] bg-black border border-white/10">
+            {/* Simulated 3D Viewport (Pure CSS Perspective Wireframe, Zero Stock Photos) */}
+            <div className="relative rounded-2xl overflow-hidden h-[420px] sm:h-[480px] bg-[#0E0E0E] border border-white/15 flex flex-col justify-between p-6">
+              {/* Radial Glow & Architectural Grid */}
               <div
-                className="w-full h-full bg-cover bg-center transition-all duration-700 ease-out"
+                className="absolute inset-0 opacity-15 pointer-events-none"
                 style={{
-                  backgroundImage: `url(${perspectiveFrames[activeAngleIndex].image})`,
+                  backgroundImage: `
+                    linear-gradient(to right, #D4AF37 1px, transparent 1px),
+                    linear-gradient(to bottom, #D4AF37 1px, transparent 1px)
+                  `,
+                  backgroundSize: "40px 40px",
                 }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 pointer-events-none" />
+              <div className="absolute inset-0 bg-radial from-[#D4AF37]/10 via-transparent to-black/80 pointer-events-none" />
 
-              {/* Overlay Badges */}
-              <div className="absolute top-6 left-6 flex items-center gap-3">
-                <div className="px-3.5 py-1.5 rounded-full bg-[#141414]/90 backdrop-blur-md border border-[#D4AF37]/50 text-xs font-mono text-[#D4AF37] flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                  <span>{perspectiveFrames[activeAngleIndex].angle}</span>
+              {/* Dynamic Perspective Isometric Chamber */}
+              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                {/* 3D Coordinate Axis Vector Overlay (SVG) */}
+                <svg className="w-80 h-80 text-[#D4AF37]/25" viewBox="0 0 200 200">
+                  <circle cx="100" cy="100" r="85" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="3 3" />
+                  <circle cx="100" cy="100" r="55" fill="none" stroke="currentColor" strokeWidth="1" />
+                  <line x1="100" y1="15" x2="100" y2="185" stroke="currentColor" strokeWidth="1" strokeDasharray="2 2" />
+                  <line x1="15" y1="100" x2="185" y2="100" stroke="currentColor" strokeWidth="1" strokeDasharray="2 2" />
+                  <circle cx="100" cy="100" r="5" fill="#D4AF37" />
+                </svg>
+
+                {/* Animated Perspective Surface Plane */}
+                <div
+                  className="w-64 h-48 border border-[#D4AF37]/50 rounded-xl bg-gradient-to-t from-[#D4AF37]/20 via-white/[0.04] to-transparent shadow-[0_0_40px_rgba(212,175,55,0.2)] p-4 flex flex-col justify-between transition-transform duration-700 ease-out"
+                  style={{
+                    transform: `perspective(400px) ${perspectiveFrames[activeAngleIndex].gridRotation}`,
+                    transformOrigin: "center center",
+                  }}
+                >
+                  <div className="flex items-center justify-between text-[10px] font-mono text-[#D4AF37]">
+                    <span>VOXEL MATRIX</span>
+                    <span>{perspectiveFrames[activeAngleIndex].angle}</span>
+                  </div>
+                  <div className="grid grid-cols-4 gap-1.5 opacity-70">
+                    {[...Array(12)].map((_, i) => (
+                      <div key={i} className="h-4 rounded-sm border border-[#D4AF37]/40 bg-[#D4AF37]/10" />
+                    ))}
+                  </div>
+                  <div className="text-[9px] font-mono text-center text-[#EAD9BE]">
+                    SURFACE: {perspectiveFrames[activeAngleIndex].surface}
+                  </div>
                 </div>
               </div>
 
-              {/* 360 Rotation Compass */}
-              <div className="absolute top-6 right-6 w-14 h-14 rounded-full bg-[#141414]/90 backdrop-blur-md border border-[#D4AF37]/50 flex flex-col items-center justify-center text-[10px] font-mono text-[#EAD9BE]">
-                <span>N</span>
-                <span className="text-[#D4AF37] font-bold">{activeAngleIndex * 90}°</span>
+              {/* Top Status & Compass */}
+              <div className="relative z-10 flex items-center justify-between">
+                <div className="px-3.5 py-1.5 rounded-full bg-[#141414]/90 backdrop-blur-md border border-[#D4AF37]/50 text-xs font-mono text-[#D4AF37] flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>{perspectiveFrames[activeAngleIndex].angle}</span>
+                </div>
+
+                <div className="w-14 h-14 rounded-full bg-[#141414]/90 backdrop-blur-md border border-[#D4AF37]/50 flex flex-col items-center justify-center text-[10px] font-mono text-[#EAD9BE]">
+                  <span className="text-[#C5A880]">DIR</span>
+                  <span className="text-[#D4AF37] font-bold">{activeAngleIndex * 90}°</span>
+                </div>
               </div>
 
-              {/* Bottom Info Bar */}
-              <div className="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-[#141414]/90 backdrop-blur-md border border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+              {/* Bottom Information Panel */}
+              <div className="relative z-10 p-4 rounded-xl bg-[#141414]/90 backdrop-blur-md border border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                 <div>
-                  <p className="font-semibold text-[#FAF8F5]">
-                    Simulated Surface: {perspectiveFrames[activeAngleIndex].tile}
-                  </p>
-                  <p className="text-[11px] text-[#FAF8F5]/70 mt-0.5">
+                  <div className="flex items-center gap-2">
+                    <p className="font-semibold text-[#FAF8F5]">
+                      Axis Coordinate: {perspectiveFrames[activeAngleIndex].axis}
+                    </p>
+                    <span className="text-[10px] font-mono text-[#D4AF37] px-2 py-0.5 rounded bg-[#D4AF37]/15">
+                      {perspectiveFrames[activeAngleIndex].surface}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-[#FAF8F5]/70 mt-1 max-w-2xl leading-relaxed">
                     {perspectiveFrames[activeAngleIndex].details}
                   </p>
                 </div>
-                <div className="flex items-center gap-2 shrink-0">
-                  <span className="px-2.5 py-1 rounded bg-[#D4AF37]/20 text-[#EAD9BE] border border-[#D4AF37]/30 text-[10px] uppercase font-mono">
-                    3D Mesh In-Training
+                <div className="shrink-0">
+                  <span className="px-3 py-1 rounded bg-[#D4AF37]/20 text-[#EAD9BE] border border-[#D4AF37]/30 text-[10px] uppercase font-mono">
+                    Gaussian Splatting R&D
                   </span>
                 </div>
               </div>
@@ -198,45 +258,47 @@ export default function Visualize360Page() {
           </div>
         </section>
 
-        {/* How Multi-Photo Capture Protocol Works */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="space-y-4 max-w-3xl mb-12">
+        {/* Guided 6-Angle Capture Protocol */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div className="space-y-4 max-w-3xl mb-8">
             <span className="text-xs uppercase tracking-widest text-[#D4AF37] font-semibold">
               Capture Protocol
             </span>
-            <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#FAF8F5]">
-              How the Multi-Photo Capture Protocol Will Work
+            <h2 className="text-2xl sm:text-3xl font-serif font-bold text-[#FAF8F5]">
+              The 6-Angle Multi-Photo Capture Protocol
             </h2>
-            <p className="text-sm sm:text-base text-[#FAF8F5]/75 font-light">
-              Unlike a flat single snapshot, volumetric 3D reconstruction requires spatial parallax. Here is the 6-point capture protocol designed for homeowners and architects.
+            <p className="text-xs sm:text-sm text-[#FAF8F5]/70 leading-relaxed font-light">
+              To reconstruct a room accurately without expensive LiDAR hardware, follow our standardized capture sequence.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {angles.map((ang) => (
+            {captureAngles.map((ang) => (
               <div
                 key={ang.id}
-                className="p-6 rounded-2xl bg-[#1B1B1B] border border-white/10 hover:border-[#D4AF37]/50 transition-all space-y-4"
+                className="p-6 rounded-2xl bg-[#1B1B1B] border border-white/10 hover:border-[#D4AF37]/50 transition-all space-y-4 flex flex-col justify-between"
               >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-bold text-[#D4AF37]">
-                    {ang.label}
-                  </span>
-                  <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                    Protocol Ready
-                  </span>
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-mono font-bold text-[#D4AF37]">
+                      {ang.label}
+                    </span>
+                    <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                      Protocol Stage
+                    </span>
+                  </div>
+
+                  <div className="h-28 rounded-xl bg-[#111111] border border-white/5 flex flex-col items-center justify-center p-4 text-center space-y-1">
+                    <svg className="w-7 h-7 text-[#C5A880]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <span className="text-xs font-mono text-[#FAF8F5]">{ang.file}</span>
+                    <span className="text-[10px] text-[#FAF8F5]/50">Guided Capture Coordinate</span>
+                  </div>
                 </div>
 
-                <div className="h-32 rounded-xl bg-[#242424] border border-white/5 flex flex-col items-center justify-center p-4 text-center">
-                  <svg className="w-8 h-8 text-[#C5A880] mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                  <span className="text-xs font-semibold text-[#FAF8F5]">{ang.file}</span>
-                  <span className="text-[10px] text-[#FAF8F5]/50 mt-0.5">Mock Staged Asset</span>
-                </div>
-
-                <p className="text-xs text-[#FAF8F5]/70 leading-relaxed">
+                <p className="text-xs text-[#FAF8F5]/70 leading-relaxed border-t border-white/10 pt-3">
                   {ang.tip}
                 </p>
               </div>
@@ -244,8 +306,8 @@ export default function Visualize360Page() {
           </div>
         </section>
 
-        {/* Architectural 3D Reconstruction Pipeline */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* Architectural 3D Reconstruction Pipeline (4 Stages) */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="rounded-3xl bg-gradient-to-br from-[#1B1B1B] to-[#121212] border border-[#D4AF37]/35 p-8 sm:p-12 space-y-8">
             <div className="text-center max-w-2xl mx-auto space-y-2">
               <span className="text-xs uppercase tracking-widest text-[#D4AF37] font-semibold">
@@ -263,7 +325,7 @@ export default function Visualize360Page() {
               <div className="p-5 rounded-xl bg-white/5 border border-white/10 space-y-2 text-center md:text-left">
                 <span className="text-xl font-serif font-bold text-[#D4AF37]">Stage 1</span>
                 <h4 className="text-sm font-bold text-[#FAF8F5]">Multi-Angle Ingestion</h4>
-                <p className="text-xs text-[#FAF8F5]/65">
+                <p className="text-xs text-[#FAF8F5]/65 leading-relaxed">
                   6-angle user capture uploaded and synchronized with camera extrinsic parameters.
                 </p>
               </div>
@@ -271,7 +333,7 @@ export default function Visualize360Page() {
               <div className="p-5 rounded-xl bg-white/5 border border-white/10 space-y-2 text-center md:text-left">
                 <span className="text-xl font-serif font-bold text-[#D4AF37]">Stage 2</span>
                 <h4 className="text-sm font-bold text-[#FAF8F5]">Dense Point Cloud</h4>
-                <p className="text-xs text-[#FAF8F5]/65">
+                <p className="text-xs text-[#FAF8F5]/65 leading-relaxed">
                   Structure-from-Motion (SfM) calculates spatial depth, wall planes, and floor borders.
                 </p>
               </div>
@@ -279,16 +341,16 @@ export default function Visualize360Page() {
               <div className="p-5 rounded-xl bg-white/5 border border-white/10 space-y-2 text-center md:text-left">
                 <span className="text-xl font-serif font-bold text-[#D4AF37]">Stage 3</span>
                 <h4 className="text-sm font-bold text-[#FAF8F5]">Neural Radiance Splatting</h4>
-                <p className="text-xs text-[#FAF8F5]/65">
+                <p className="text-xs text-[#FAF8F5]/65 leading-relaxed">
                   Tile textures mapped with true specular reflection, daylight falloff, and ambient occlusion.
                 </p>
               </div>
 
               <div className="p-5 rounded-xl bg-white/5 border border-white/10 space-y-2 text-center md:text-left">
                 <span className="text-xl font-serif font-bold text-[#D4AF37]">Stage 4</span>
-                <h4 className="text-sm font-bold text-[#FAF8F5]">Interactive 360° Walkthrough</h4>
-                <p className="text-xs text-[#FAF8F5]/65">
-                  Architects and homeowners explore the room dynamically from any viewpoint in web browser.
+                <h4 className="text-sm font-bold text-[#FAF8F5]">Interactive Walkthrough</h4>
+                <p className="text-xs text-[#FAF8F5]/65 leading-relaxed">
+                  Architects and homeowners explore the room dynamically from any viewpoint in browser.
                 </p>
               </div>
             </div>
@@ -296,7 +358,7 @@ export default function Visualize360Page() {
         </section>
 
         {/* Waitlist & Early Access Section */}
-        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center space-y-6">
+        <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center space-y-6">
           <div className="space-y-3">
             <span className="text-xs uppercase tracking-widest text-[#D4AF37] font-semibold">
               VIP Early Access
@@ -304,7 +366,7 @@ export default function Visualize360Page() {
             <h2 className="text-3xl sm:text-4xl font-serif font-bold text-[#FAF8F5]">
               Join the TileNova 360° Private Beta
             </h2>
-            <p className="text-sm text-[#FAF8F5]/75 max-w-xl mx-auto font-light">
+            <p className="text-sm text-[#FAF8F5]/75 max-w-xl mx-auto font-light leading-relaxed">
               Be among the first architects, interior designers, and luxury homeowners to test our volumetric 3D reconstruction when private beta invites roll out.
             </p>
           </div>
@@ -316,7 +378,7 @@ export default function Visualize360Page() {
                 We’ll notify you as soon as our multi-photo neural reconstruction enters customer beta.
               </p>
               <Link
-                href="/#visualizer-studio"
+                href="/visualize"
                 className="inline-block mt-3 px-5 py-2 rounded-full text-xs uppercase tracking-wider font-bold bg-[#D4AF37] text-[#141414]"
               >
                 Try Normal AI Studio Now
@@ -341,13 +403,23 @@ export default function Visualize360Page() {
             </form>
           )}
 
-          <div className="pt-4">
+          <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
             <Link
-              href="/"
-              className="text-xs text-[#C5A880] hover:text-[#FAF8F5] underline underline-offset-4 transition-colors"
+              href="/visualization"
+              className="text-xs font-semibold text-[#EAD9BE] hover:text-[#D4AF37] flex items-center gap-1.5 transition-colors"
             >
-              ← Return to TileNova Homepage
+              <span>← Back to Visualization Selection</span>
             </Link>
+
+            <div className="flex items-center gap-6 text-xs text-[#FAF8F5]/60">
+              <Link href="/" className="hover:text-[#D4AF37] transition-colors">
+                Home Page
+              </Link>
+              <span>•</span>
+              <Link href="/visualize" className="hover:text-[#D4AF37] transition-colors">
+                Try Normal AI Studio Now →
+              </Link>
+            </div>
           </div>
         </section>
       </main>

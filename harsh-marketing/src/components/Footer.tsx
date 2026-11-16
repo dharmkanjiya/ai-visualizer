@@ -92,38 +92,38 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 text-xs text-[#FAF8F5]/75">
               <li>
-                <Link href="/#hero" className="hover:text-[#D4AF37] transition-colors">
-                  Home
+                <Link href="/" className="hover:text-[#D4AF37] transition-colors">
+                  Home Page
                 </Link>
               </li>
               <li>
-                <Link href="/#collections" className="hover:text-[#D4AF37] transition-colors">
-                  Explore Tiles
-                </Link>
-              </li>
-              <li>
-                <Link href="/#modes" className="hover:text-[#D4AF37] transition-colors">
+                <Link href="/visualization" className="hover:text-[#D4AF37] transition-colors font-medium text-[#FAF8F5]">
                   Visualization Modes
                 </Link>
               </li>
               <li>
-                <Link href="/#how-it-works" className="hover:text-[#D4AF37] transition-colors">
-                  How It Works
-                </Link>
-              </li>
-              <li>
                 <Link href="/visualize" className="hover:text-[#D4AF37] transition-colors">
-                  Normal AI Studio
+                  ↳ Normal AI Studio (2D)
                 </Link>
               </li>
               <li>
                 <Link href="/visualize-360" className="hover:text-[#D4AF37] transition-colors">
-                  360° Tech Preview
+                  ↳ 360° Studio (3D Workflow)
                 </Link>
               </li>
               <li>
-                <Link href="/#about" className="hover:text-[#D4AF37] transition-colors">
-                  About Harsh Marketing
+                <Link href="/tiles" className="hover:text-[#D4AF37] transition-colors">
+                  Tile Catalogue
+                </Link>
+              </li>
+              <li>
+                <Link href="/my-designs" className="hover:text-[#D4AF37] transition-colors">
+                  My Designs
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-[#D4AF37] transition-colors">
+                  Contact
                 </Link>
               </li>
             </ul>
@@ -136,27 +136,27 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 text-xs text-[#FAF8F5]/75">
               <li>
-                <Link href="/#collections" className="hover:text-[#D4AF37] transition-colors">
+                <Link href="/tiles?category=Marble" className="hover:text-[#D4AF37] transition-colors">
                   Marble Tiles
                 </Link>
               </li>
               <li>
-                <Link href="/#collections" className="hover:text-[#D4AF37] transition-colors">
+                <Link href="/tiles?category=Wooden" className="hover:text-[#D4AF37] transition-colors">
                   Wooden Tiles
                 </Link>
               </li>
               <li>
-                <Link href="/#collections" className="hover:text-[#D4AF37] transition-colors">
+                <Link href="/tiles?category=Ceramic" className="hover:text-[#D4AF37] transition-colors">
                   Ceramic Tiles
                 </Link>
               </li>
               <li>
-                <Link href="/#collections" className="hover:text-[#D4AF37] transition-colors">
+                <Link href="/tiles?category=Glossy" className="hover:text-[#D4AF37] transition-colors">
                   Glossy Tiles
                 </Link>
               </li>
               <li>
-                <Link href="/#collections" className="hover:text-[#D4AF37] transition-colors">
+                <Link href="/tiles?category=Stone" className="hover:text-[#D4AF37] transition-colors">
                   Stone Tiles
                 </Link>
               </li>

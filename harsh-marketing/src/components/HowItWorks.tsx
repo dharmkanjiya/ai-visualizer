@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 interface HowItWorksProps {
   onStartVisualizing?: () => void;
 }
@@ -144,12 +146,12 @@ export default function HowItWorks({ onStartVisualizing }: HowItWorksProps) {
               No software installations or complex CAD knowledge needed. Try our single-photo Normal AI studio now.
             </p>
             <div className="pt-2">
-              <button
-                onClick={handleScrollToStudio}
-                className="px-8 py-3.5 rounded-full text-xs uppercase tracking-widest font-bold text-[#141414] bg-gradient-to-r from-[#EAD9BE] via-[#D4AF37] to-[#C5A880] hover:brightness-110 shadow-[0_0_25px_rgba(212,175,55,0.35)] transition-all duration-300 cursor-pointer"
+              <Link
+                href="/visualization"
+                className="inline-block px-8 py-3.5 rounded-full text-xs uppercase tracking-widest font-bold text-[#141414] bg-gradient-to-r from-[#EAD9BE] via-[#D4AF37] to-[#C5A880] hover:brightness-110 shadow-[0_0_25px_rgba(212,175,55,0.35)] transition-all duration-300 cursor-pointer"
               >
                 Launch Visualizer Studio
-              </button>
+              </Link>
             </div>
           </div>
         </div>

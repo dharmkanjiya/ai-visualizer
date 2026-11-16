@@ -3,7 +3,7 @@
 import Link from "next/link";
 
 interface ModeSelectionProps {
-  onSelectNormalAI: () => void;
+  onSelectNormalAI?: () => void;
 }
 
 export default function ModeSelection({ onSelectNormalAI }: ModeSelectionProps) {
@@ -126,8 +126,8 @@ export default function ModeSelection({ onSelectNormalAI }: ModeSelectionProps) 
 
             {/* Launch Button */}
             <div className="pt-8">
-              <button
-                onClick={onSelectNormalAI}
+              <Link
+                href="/visualize"
                 className="w-full py-4 px-6 rounded-xl font-bold uppercase tracking-wider text-xs bg-[#141414] hover:bg-[#2A2A2A] text-[#FAF8F5] border border-[#D4AF37]/40 hover:border-[#D4AF37] shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2 group/btn cursor-pointer"
               >
                 <span>Launch Normal AI Studio</span>
@@ -140,7 +140,7 @@ export default function ModeSelection({ onSelectNormalAI }: ModeSelectionProps) 
                 >
                   <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
-              </button>
+              </Link>
             </div>
           </div>
 
